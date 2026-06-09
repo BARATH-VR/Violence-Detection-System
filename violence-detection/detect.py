@@ -15,10 +15,10 @@ IMG_FOLDER = "detections"
 DJANGO_API_URL = "http://127.0.0.1:8000/api/upload/"
 
 # Twilio setup
-TWILIO_ACCOUNT_SID = 'ACdc7be24c9ae13296c12ec3f66be6b6d7'
-TWILIO_AUTH_TOKEN = '732f0ce6ebfe92092567d649869c818c'
-TWILIO_FROM_PHONE = '+17856453421'
-TO_PHONE = '+919345059930'
+TWILIO_ACCOUNT_SID = os.getenv('TWILIO_ACCOUNT_SID')
+TWILIO_AUTH_TOKEN = os.getenv('TWILIO_AUTH_TOKEN')
+TWILIO_FROM_PHONE = os.getenv('TWILIO_FROM_PHONE', '+1234567890')  # Set via environment variable
+TO_PHONE = os.getenv('TO_PHONE', )#  # Set via environment variable 
 client = Client(TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN)
 print("✅ Twilio client initialized")
 
